@@ -6,7 +6,7 @@ A full-stack habit tracking web application built with **MongoDB, Express.js, Re
 
 - **User Authentication:** Secure signup and login using `bcryptjs` password hashing and JWT (`jsonwebtoken`) authentication middleware.
 - **Habit CRUD Operations:** Create, view, toggle daily completions, and delete personal habits stored in MongoDB Atlas.
-- **Streak Tracking & 90-Day Heatmap:** Automatic streak calculation displayed on each habit card alongside a visual 90-day activity heatmap.
+- **Streak Tracking & 90-Day Heatmap:** Automatic streak calculation displayed on each habit card alongside a visual 90-day activity heatmap using local date keys.
 - **AI Coach Insights (Rule-Based):** Authenticated `GET /api/ai/insights` endpoint that analyzes the signed-in user's habits and streaks—accurately handling tied streaks—and generates daily coaching tips.
 - **Responsive UI:** Built with React, Vite, Tailwind CSS, Axios, and Lucide React icons.
 
@@ -124,7 +124,8 @@ Open the local URL printed by Vite (typically `http://localhost:5173`).
 - **End-to-End Workflows:** Verified JWT login/register, habit creation (`Practice Java DSA`, `Drink 2L Water`), completion toggling, MongoDB Atlas streak updates, 90-day heatmap, and AI Coach Insights.
 - **Router Export Bug (`server/routes/aiRoutes.js`):** Restored HTTP handlers and default export for `GET /api/ai/insights`; verified syntax with `node --check server/routes/aiRoutes.js`.
 - **Tied-Streak Bug (`buildRuleBasedInsight`):** Fixed logic so tied top streaks are reported together accurately instead of only showing the first habit.
-- **Key Commits:** `1a02881` (`Fix buildRuleBasedInsight ties in aiRoutes`) and `07a4f4f` (`Restore AI insights router export`).
+- **Timezone & Missed-Day Streak Fix (`3b4eddb`):** Updated `server/routes/habitRoutes.js` and `client/src/components/Heatmap90.jsx` to use local `YYYY-MM-DD` date keys (fixing the midnight rollover issue) and reset `currentStreak` to `0` when neither today nor yesterday is completed.
+- **Key Commits:** `1a02881` (`Fix buildRuleBasedInsight ties in aiRoutes`), `07a4f4f` (`Restore AI insights router export`), `22d3117` (`Complete README and add all app and Code0 screenshots`), and `3b4eddb` (`Fix local midnight date key and reset missed-day streak to 0`).
 - **Known Limitations:** Insights currently use a deterministic rule-based engine (`buildRuleBasedInsight`) rather than live LLM calls (`@google/genai` is installed for future extension). Testing was done manually via UI and terminal checks; automated unit/integration tests are not yet added.
 
 ## Screenshots
