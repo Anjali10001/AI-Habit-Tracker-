@@ -1,3 +1,9 @@
+import express from 'express';
+import Habit from '../models/Habit.js';
+import { requireAuth } from '../middleware/authMiddleware.js';
+
+const router = express.Router();
+
 function buildRuleBasedInsight(habits) {
   if (!habits.length) {
     return {
@@ -36,3 +42,16 @@ function buildRuleBasedInsight(habits) {
     ],
   };
 }
+
+router.use(requireAuth);
+
+router.get('/insights', async (req, res) => {
+  try {
+    const habits = await Habit.find({ user: req.user._id });
+    res.json(buildRuleBasedInsight(habits));
+  } catch (err) {
+    res.status(500).json({ message: 'Failed to generate insights.', error: err.message });
+  }
+});
+
+export default router;
