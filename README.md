@@ -33,6 +33,7 @@ ai-habit-tracker-mern/
 │   ├── index.html
 │   ├── package.json
 │   └── vite.config.js
+├── screenshots/            # Application and Code0 (CodeZero) screenshots
 ├── server/                 # Node.js / Express backend
 │   ├── config/
 │   │   └── db.js           # MongoDB Atlas connection
@@ -62,7 +63,9 @@ As required by the Frigga Cloud Labs assessment, the **Code0 (CodeZero)** VS Cod
    - Used Code0 in **Planning Mode** to generate an approval-gated plan (`ai-insight-router.md`) to restore the authenticated `GET /api/ai/insights` endpoint and default-export the Express router so the server mounts it cleanly.
 3. **Rule-Based Insight Tie-Breaking Review (`buildRuleBasedInsight`)**
    - Reviewed and verified streak tie-handling logic in `buildRuleBasedInsight` so multiple habits tied at the same top streak (e.g., *Practice Java DSA* and *Drink 2L Water* at a 2-day streak) are all highlighted accurately.
-4. **Syntax & Safety Verification**
+4. **Timezone & Security Reviews**
+   - Reviewed `computeStreaks()` for date/timezone edge cases and ran a read-only security review on the authentication flow (`requireAuth`, JWT verification, and error handling).
+5. **Syntax & Safety Verification**
    - Approved and executed `node --check server/routes/aiRoutes.js` via Code0 to confirm zero syntax errors before committing (`07a4f4f`).
 
 ## Local Setup Instructions
@@ -74,8 +77,8 @@ As required by the Frigga Cloud Labs assessment, the **Code0 (CodeZero)** VS Cod
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/Anjali10001/ai-habit-tracker-mern.git](https://github.com/Anjali10001/ai-habit-tracker-mern.git)
-cd ai-habit-tracker-mern
+git clone [https://github.com/Anjali10001/AI-Habit-Tracker-.git](https://github.com/Anjali10001/AI-Habit-Tracker-.git)
+cd AI-Habit-Tracker-
 ```
 
 ### 2. Configure Backend (`server`)
@@ -116,11 +119,32 @@ Open the local URL printed by Vite (typically `http://localhost:5173`).
 | `DELETE` | `/api/habits/:id` | Yes | Delete a habit |
 | `GET` | `/api/ai/insights` | Yes | Get rule-based AI coaching insights |
 
-## Verification & Key Commits
+## Testing, Debugging & Known Limitations
 
-- `1a02881` — `Fix buildRuleBasedInsight ties in aiRoutes`
-- `07a4f4f` — `Restore AI insights router export`
-- Verified end-to-end in the browser with tied 2-day streaks (`Practice Java DSA` and `Drink 2L Water`), matching both habit cards (`2d`) and the **AI Coach Insights (rule-based)** summary (`2-day streak`).
+- **End-to-End Workflows:** Verified JWT login/register, habit creation (`Practice Java DSA`, `Drink 2L Water`), completion toggling, MongoDB Atlas streak updates, 90-day heatmap, and AI Coach Insights.
+- **Router Export Bug (`server/routes/aiRoutes.js`):** Restored HTTP handlers and default export for `GET /api/ai/insights`; verified syntax with `node --check server/routes/aiRoutes.js`.
+- **Tied-Streak Bug (`buildRuleBasedInsight`):** Fixed logic so tied top streaks are reported together accurately instead of only showing the first habit.
+- **Key Commits:** `1a02881` (`Fix buildRuleBasedInsight ties in aiRoutes`) and `07a4f4f` (`Restore AI insights router export`).
+- **Known Limitations:** Insights currently use a deterministic rule-based engine (`buildRuleBasedInsight`) rather than live LLM calls (`@google/genai` is installed for future extension). Testing was done manually via UI and terminal checks; automated unit/integration tests are not yet added.
+
+## Screenshots
+
+### Login Page
+![Login Page](./screenshots/Login.png)
+
+### Dashboard, 90-Day Heatmap & Habit Streaks
+![Dashboard](./screenshots/Dashboard.png)
+![Dashboard View 2](./screenshots/Dashboard1.png)
+
+### Code0 (CodeZero) Development Activities
+![Code0 — Tied Streak Fix & Node Check](./screenshots/1.png)
+![Code0 — buildRuleBasedInsight Verification](./screenshots/2.png)
+![Code0 — Timezone & Edge Case Findings](./screenshots/3.png)
+![Code0 — computeStreaks() Review](./screenshots/4.png)
+![Code0 — Auth & Security Review](./screenshots/5.png)
+![Code0 — REST API Table & Router Check](./screenshots/6.png)
+![Code0 — Endpoint Analysis Prompt](./screenshots/7.png)
+![Code0 — Restored AI Insights Router & Verification](./screenshots/8.png)
 
 ## Author
 
