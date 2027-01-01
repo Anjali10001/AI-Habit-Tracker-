@@ -15,6 +15,8 @@ function buildRuleBasedInsight(habits) {
   const best = byStreakDesc[0];
   const needsHelp = byStreakDesc[byStreakDesc.length - 1];
   const allTitles = habits.map((h) => `"${h.title}"`).join(', ');
+  const leadingHabits = byStreakDesc.filter((h) => h.currentStreak === best.currentStreak);
+  const leadingTitles = leadingHabits.map((h) => `"${h.title}"`).join(', ');
 
   if (best._id.toString() === needsHelp._id.toString() || best.currentStreak === needsHelp.currentStreak) {
     return {
@@ -26,7 +28,7 @@ function buildRuleBasedInsight(habits) {
 
   return {
     source: 'rule-based',
-    summary: `You are tracking ${habits.length} habit(s). "${best.title}" leads with a ${best.currentStreak}-day streak, while "${needsHelp.title}" needs a boost.`,
+    summary: `You are tracking ${habits.length} habit(s). ${leadingTitles} ${leadingHabits.length > 1 ? 'are tied for the lead' : 'leads'} with a ${best.currentStreak}-day streak, while "${needsHelp.title}" needs a boost.`,
     recoveryPlan: [
       `Day 1: Do a lighter 5-minute version of "${needsHelp.title}".`,
       `Day 2: Set a specific reminder time for "${needsHelp.title}".`,
